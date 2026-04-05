@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เข้าสู่ระบบ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0a0a0f;
+    --card:      #13131c;
+    --border:    #2a2a3d;
+    --accent:    #e8c96a;
+    --accent2:   #c8a84b;
+    --text:      #e8e8f0;
+    --muted:     #7070a0;
+    --error:     #ff6b6b;
+    --success:   #6bffb8;
+    --input-bg:  #1a1a28;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    font-family: 'Noto Sans Thai', sans-serif;
+    color: var(--text);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ─── Background grid ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(232,201,106,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,201,106,.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  /* ─── Glow orb ─── */
+  .orb {
+    position: fixed;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,201,106,.12) 0%, transparent 70%);
+    top: -200px; right: -200px;
+    pointer-events: none;
+    animation: drift 8s ease-in-out infinite alternate;
+  }
+  .orb2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(100,80,200,.1) 0%, transparent 70%);
+    top: auto; right: auto;
+    bottom: -150px; left: -150px;
+    animation-delay: -4s;
+  }
+  @keyframes drift {
+    from { transform: translate(0,0); }
+    to   { transform: translate(30px, 20px); }
+  }
+
+  /* ─── Card ─── */
+  .card {
+    position: relative;
+    width: min(440px, 92vw);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px 44px;
+    box-shadow: 0 32px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(232,201,106,.06);
+    animation: slideUp .6s cubic-bezier(.16,1,.3,1) both;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── Brand ─── */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .brand-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 4px 20px rgba(232,201,106,.3);
+  }
+  .brand-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 3px;
+    color: var(--accent);
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  /* ─── Heading ─── */
+  h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+  .accent-dot { color: var(--accent); }
+
+  /* ─── Form ─── */
+  .field { margin-bottom: 18px; }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .input-wrap {
+    position: relative;
+  }
+  .input-wrap svg {
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    opacity: .4;
+    pointer-events: none;
+  }
+
+  input {
+    width: 100%;
+    padding: 13px 14px 13px 42px;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  input::placeholder { color: var(--muted); font-size: 13px; }
+  input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(232,201,106,.12);
+  }
+
+  /* ─── Badge ─── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(107,255,184,.08);
+    border: 1px solid rgba(107,255,184,.2);
+    color: var(--success);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--success);
+    animation: pulse 1.5s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .3; }
+  }
+
+  /* ─── Button ─── */
+  .btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none;
+    border-radius: 10px;
+    color: #1a1200;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s, opacity .15s;
+    margin-top: 8px;
+    letter-spacing: .5px;
+    box-shadow: 0 6px 24px rgba(232,201,106,.25);
+  }
+  .btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 32px rgba(232,201,106,.35);
+  }
+  .btn:active:not(:disabled) { transform: translateY(0); }
+  .btn:disabled { opacity: .6; cursor: not-allowed; }
+  .btn.loading::after {
+    content: '';
+    display: inline-block;
+    width: 14px; height: 14px;
+    border: 2px solid #1a1200;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin .6s linear infinite;
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ─── Alert ─── */
+  .alert {
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-top: 16px;
+    display: none;
+    animation: fadeIn .3s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  .alert.error   { background: rgba(255,107,107,.1); border: 1px solid rgba(255,107,107,.3); color: var(--error); }
+  .alert.success { background: rgba(107,255,184,.1); border: 1px solid rgba(107,255,184,.3); color: var(--success); }
+  .alert.show { display: block; }
+
+  /* ─── Dashboard ─── */
+  #dashboard { display: none; animation: slideUp .5s ease both; }
+  .dashboard-header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .avatar {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #c060ff);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 16px;
+    box-shadow: 0 8px 32px rgba(232,201,106,.3);
+  }
+  .welcome-text { font-size: 22px; font-weight: 700; }
+  .welcome-sub  { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .info-box {
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .info-box .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 6px; }
+  .info-box .value { font-size: 15px; font-weight: 600; color: var(--accent); word-break: break-all; }
+
+  .btn-outline {
+    width: 100%;
+    padding: 13px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color .2s, color .2s;
+  }
+  .btn-outline:hover { border-color: var(--error); color: var(--error); }
+
+  /* ─── Footer ─── */
+  .footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="orb"></div>
+<div class="orb orb2"></div>
+
+<div class="card">
+
+  <!-- ── LOGIN FORM ── -->
+  <div id="loginSection">
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <div>
+        <div class="brand-name">AUTOAUTH</div>
+        <div class="brand-sub">Smart Login System</div>
+      </div>
+    </div>
+
+    <div class="badge">ไม่ต้องสมัครสมาชิกแยก</div>
+
+    <h1>เข้าสู่ระบบ <span class="accent-dot">·</span></h1>
+    <p class="subtitle">ใส่ชื่อและรหัสผ่านที่ต้องการ<br>ถ้ายังไม่มีบัญชี — ระบบสร้างให้อัตโนมัติ</p>
+
+    <div class="field">
+      <label>ชื่อผู้ใช้</label>
+      <div class="input-wrap">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+        </svg>
+        <input type="text" id="username" placeholder="เช่น admin หรือ john123" autocomplete="username">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>รหัสผ่าน</label>
+      <div class="input-wrap">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M18 8h-1V6c0-2.8-2.2-5-5-5S7 3.2 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.7 1.4-3.1 3.1-3.1 1.7 0 3.1 1.4 3.1 3.1v2z"/>
+        </svg>
+        <input type="password" id="password" placeholder="อย่างน้อย 6 ตัวอักษร" autocomplete="current-password">
+      </div>
+    </div>
+
+    <div id="alert" class="alert"></div>
+
+    <button class="btn" id="loginBtn" onclick="doLogin()">เข้าสู่ระบบ / สร้างบัญชี</button>
+
+    <div class="footer">รหัสผ่านถูกเข้ารหัส (bcrypt) ก่อนเก็บใน MySQL</div>
+  </div>
+
+  <!-- ── DASHBOARD ── -->
+  <div id="dashboard">
+    <div class="dashboard-header">
+      <div class="avatar" id="avatarEmoji">👤</div>
+      <div class="welcome-text" id="welcomeText">ยินดีต้อนรับ!</div>
+      <div class="welcome-sub" id="welcomeSub">เข้าสู่ระบบสำเร็จ</div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <div class="label">ชื่อผู้ใช้</div>
+        <div class="value" id="dashUser">—</div>
+      </div>
+      <div class="info-box">
+        <div class="label">สถานะ</div>
+        <div class="value" style="color:var(--success)" id="dashStatus">ออนไลน์</div>
+      </div>
+    </div>
+
+    <button class="btn-outline" onclick="doLogout()">ออกจากระบบ</button>
+  </div>
+
+</div>
+
+<script>
+  const API = 'auth.php'; // เปลี่ยนถ้าไฟล์อยู่คนละ path
+
+  // ── ตรวจ session เมื่อโหลดหน้า ──
+  window.addEventListener('DOMContentLoaded', async () => {
+    try {
+      const res  = await fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action:'check'}) });
+      const data = await res.json();
+      if (data.success) showDashboard(data.username, false, false);
+    } catch {}
+  });
+
+  // ── Login ──
+  async function doLogin() {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const btn      = document.getElementById('loginBtn');
+
+    clearAlert();
+    if (!username || !password) { showAlert('กรุณาใส่ชื่อและรหัสผ่าน', 'error'); return; }
+
+    btn.disabled = true;
+    btn.classList.add('loading');
+    btn.textContent = 'กำลังตรวจสอบ';
+
+    try {
+      const res  = await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'login', username, password })
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        showDashboard(data.username, data.isNew, true);
+      } else {
+        showAlert(data.message, 'error');
+        btn.disabled = false;
+        btn.classList.remove('loading');
+        btn.textContent = 'เข้าสู่ระบบ / สร้างบัญชี';
+      }
+    } catch (err) {
+      showAlert('เชื่อมต่อ server ไม่ได้ — ตรวจสอบว่า XAMPP ทำงานอยู่', 'error');
+      btn.disabled = false;
+      btn.classList.remove('loading');
+      btn.textContent = 'เข้าสู่ระบบ / สร้างบัญชี';
+    }
+  }
+
+  // ── Logout ──
+  async function doLogout() {
+    await fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action:'logout'}) });
+    document.getElementById('loginSection').style.display = 'block';
+    document.getElementById('dashboard').style.display = 'none';
+    document.getElementById('username').value = '';
+    document.getElementById('password').value = '';
+    document.getElementById('loginBtn').disabled = false;
+    document.getElementById('loginBtn').classList.remove('loading');
+    document.getElementById('loginBtn').textContent = 'เข้าสู่ระบบ / สร้างบัญชี';
+  }
+
+  // ── Show dashboard ──
+  function showDashboard(username, isNew, animate) {
+    document.getElementById('loginSection').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+
+    const avatars = ['🦁','🐯','🦊','🐺','🦅','🐉','🌙','⚡','🔥','🌊'];
+    document.getElementById('avatarEmoji').textContent =
+      avatars[username.charCodeAt(0) % avatars.length];
+
+    document.getElementById('dashUser').textContent = username;
+    document.getElementById('welcomeText').textContent = `สวัสดี, ${username}!`;
+    document.getElementById('welcomeSub').textContent =
+      isNew ? '✨ สร้างบัญชีใหม่สำเร็จ' : '✅ ยินดีต้อนรับกลับมา';
+    document.getElementById('dashStatus').textContent = 'ออนไลน์';
+  }
+
+  // ── Alert helpers ──
+  function showAlert(msg, type) {
+    const el = document.getElementById('alert');
+    el.textContent = msg;
+    el.className = `alert ${type} show`;
+  }
+  function clearAlert() {
+    const el = document.getElementById('alert');
+    el.className = 'alert';
+  }
+
+  // ── Enter key ──
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && document.getElementById('loginSection').style.display !== 'none') {
+      doLogin();
+    }
+  });
+</script>
+</body>
+</html>
